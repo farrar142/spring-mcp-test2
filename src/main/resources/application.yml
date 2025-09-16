@@ -1,0 +1,36 @@
+spring:
+  # .env file configuration
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: mcp
+
+  datasource:
+    # h2 database configuration
+    url: jdbc:h2:mem:mcpdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+  jpa:
+      hibernate:
+          ddl-auto: update
+      show-sql: true
+      properties:
+          hibernate:
+          format_sql: true
+  #Spring AI OpenAi configuration
+  ai:
+      openai:
+          api-key: ${OPENAI_API_KEY}
+          base-url: https://api.openai.com/v1I
+      #MCP Server configuration
+      mcp:
+        server:
+          name: MyMCPServer
+          sse-message-endpoint: /sse/messages
+          capabilities:
+            tool: true
+            resource: true
+            prompt: true
+            completion: true
